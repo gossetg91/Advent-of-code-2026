@@ -1,2 +1,6 @@
-Day*/*
-!Day*/*.rs
+*
+
+!*/
+
+!*.rs
+!Cargo.toml
