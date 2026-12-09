@@ -2,9 +2,16 @@ use std::fs;
 use cartesian::cartesian;
 use std::collections::HashSet;
 
-fn get_octal(input: i32) -> i32 {
-    let test = format!("{input:o}");
-    return test.parse::<i32>().unwrap();
+fn get_octal(mut input: i32) -> i32 {
+    let mut result = 0;
+    let mut multiplier = 1;
+
+    while input > 0 {
+        result += (input & 7i32) * multiplier;
+        input >>= 3;
+        multiplier *= 10
+    }
+    return result;
 }
 fn find_replace(input: i32, source: &String, target: &String) -> i32 {
     let in_string = input.to_string();
