@@ -64,15 +64,7 @@ fn main() {
     let mut value_set = HashSet::new();
     let mut open_set = BTreeSet::new();
 
-    for current in &keys {
-        let value = current(0);
-        if !value_set.contains(&value) {
-            res += value;
-            value_set.insert(value);
-            open_set.insert(value);
-        }
-    }
-
+    open_set.insert(0);
     while !open_set.is_empty() {
         let value = open_set.pop_first().unwrap();
         for current_op in &keys {
