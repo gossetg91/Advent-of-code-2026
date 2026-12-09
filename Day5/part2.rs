@@ -1,15 +1,7 @@
 use std::fs;
 use std::collections::HashSet;
-use std::collections::BTreeSet;
+use std::collections::VecDeque;
 
-fn do_backspace(input: i32) -> i32 {
-    let in_string = input.to_string();
-    if in_string.len() == 1 {
-        return 0;
-    }
-
-    return in_string[..in_string.len() - 1].parse::<i32>().unwrap();
-}
 fn get_octal(input: i32) -> i32 {
     let test = format!("{input:o}");
     return test.parse::<i32>().unwrap();
@@ -41,7 +33,7 @@ fn main() {
             );
         } else if current == "bksp" {
             keys.push(
-                Box::new(move |input : i32| do_backspace(input))
+                Box::new(move |input : i32| input / 10)
             );
         } else if current.len() > 3 {
             let splitted = current.split("->").collect::<Vec::<&str>>();
@@ -62,17 +54,16 @@ fn main() {
 
     let mut res = 0;
     let mut value_set = HashSet::new();
-    let mut open_set = BTreeSet::new();
+    let mut open = VecDeque::new();
 
-    open_set.insert(0);
-    while !open_set.is_empty() {
-        let value = open_set.pop_first().unwrap();
+    open.push_back(0);
+    while !open.is_empty() {
+        let value = open.pop_front().unwrap();
         for current_op in &keys {
             let new_value : i32 = current_op(value);
-            if !value_set.contains(&new_value) && new_value < 10000 {
+            if  new_value < 10000 && value_set.insert(new_value){
                 res += new_value;
-                value_set.insert(new_value);
-                open_set.insert(new_value);
+                open.push_back(new_value);
             }
         }
     }
