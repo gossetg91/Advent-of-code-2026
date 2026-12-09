@@ -2,14 +2,6 @@ use std::fs;
 use cartesian::cartesian;
 use std::collections::HashSet;
 
-fn do_backspace(input: i32) -> i32 {
-    let in_string = input.to_string();
-    if in_string.len() == 1 {
-        return 0;
-    }
-
-    return in_string[..in_string.len() - 1].parse::<i32>().unwrap();
-}
 fn get_octal(input: i32) -> i32 {
     let test = format!("{input:o}");
     return test.parse::<i32>().unwrap();
@@ -41,7 +33,7 @@ fn main() {
             );
         } else if current == "bksp" {
             keys.push(
-                Box::new(move |input : i32| do_backspace(input))
+                Box::new(move |input : i32| input / 10)
             );
         } else if current.len() > 3 {
             let splitted = current.split("->").collect::<Vec::<&str>>();
@@ -64,10 +56,7 @@ fn main() {
     let mut value_set = HashSet::new();
     for (op1, op2, op3) in cartesian!(&keys, &keys, &keys) {
         let value = op3(op2(op1(0)));
-        if !value_set.contains(&value) {
-            res += value;
-            value_set.insert(value);
-        }
+        if value_set.insert(value) { res += value; }
     }
     println!("{}", res)
 }
